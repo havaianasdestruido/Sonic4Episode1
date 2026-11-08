@@ -16,16 +16,114 @@
             background-color: #000;
         }
 
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
         #canvas-container {
             width: 100%;
             height: 100%;
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: fixed;
+            inset: 0;
             overflow: hidden;
             display: flex;
             justify-content: center;
-            align-items: stretch;
+            align-items: center;
+            background: #000;
+            z-index: 0;
+        }
+
+        #canvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        #controls-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 30;
+            width: min(92vw, 460px);
+            max-height: 80vh;
+            overflow: auto;
+            padding: 20px 22px 18px;
+            border-radius: 14px;
+            background: rgba(10, 10, 14, 0.94);
+            color: #f5f5f5;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+
+        #controls-popup[hidden] {
+            display: none;
+        }
+
+        #controls-popup h2 {
+            margin: 0 0 14px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        #controls-popup .controls-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 1.7rem;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+
+        #controls-popup .controls-close:hover {
+            opacity: 1;
+        }
+
+        #controls-popup dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 8px 14px;
+            align-items: center;
+        }
+
+        #controls-popup dt {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        #controls-popup dd {
+            margin: 0;
+            color: #cfcfd8;
+        }
+
+        #controls-popup kbd {
+            display: inline-block;
+            min-width: 1.5em;
+            padding: 2px 7px;
+            margin: 0 2px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        #controls-popup .controls-hint {
+            margin: 16px 0 0;
+            font-size: 0.82rem;
+            color: #9a9aa6;
         }
     </style>
 </head>
@@ -50,9 +148,78 @@
         <button>Tap to play!</button>
     </div>
 
+    <div id="controls-popup" role="dialog" aria-modal="true" aria-labelledby="controls-title">
+        <button class="controls-close" id="controls-close" aria-label="Close controls">&times;</button>
+        <h2 id="controls-title">Controls</h2>
+        <dl>
+            <dt>Move</dt>
+            <dd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&larr;</kbd><kbd>&rarr;</kbd> or D-pad</dd>
+            <dt>Jump / A</dt>
+            <dd><kbd>A</kbd></dd>
+            <dt>Spin / B</dt>
+            <dd><kbd>S</kbd></dd>
+            <dt>Action / X</dt>
+            <dd><kbd>D</kbd></dd>
+            <dt>Left shoulder / L</dt>
+            <dd><kbd>Q</kbd></dd>
+            <dt>Y</dt>
+            <dd><kbd>W</kbd></dd>
+            <dt>Right shoulder / R</dt>
+            <dd><kbd>E</kbd></dd>
+            <dt>Pause / Start</dt>
+            <dd><kbd>Enter</kbd> or <kbd>Esc</kbd></dd>
+            <dt>Show controls</dt>
+            <dd><kbd>C</kbd></dd>
+        </dl>
+        <p class="controls-hint">The game runs fullscreen. Close this popup to play; press <kbd>C</kbd> to bring it back.</p>
+    </div>
+
     <noscript>
         <p>This application requires Javascript and WebAssembly to be enabled.</p>
     </noscript>
+
+    <script>
+        (function () {
+            const popup = document.getElementById('controls-popup');
+            const closeBtn = document.getElementById('controls-close');
+
+            function closeControls() {
+                popup.hidden = true;
+            }
+
+            function openControls() {
+                popup.hidden = false;
+            }
+
+            closeBtn.addEventListener('click', closeControls);
+
+            document.addEventListener('keydown', function (event) {
+                const key = event.key.toLowerCase();
+                if (key === 'escape') {
+                    closeControls();
+                } else if (key === 'c') {
+                    if (popup.hidden) {
+                        openControls();
+                    } else {
+                        closeControls();
+                    }
+                }
+            });
+
+            function requestFullscreen() {
+                const target = document.documentElement;
+                if (!document.fullscreenElement && target.requestFullscreen) {
+                    target.requestFullscreen().catch(function () { });
+                }
+            }
+
+            document.addEventListener('click', requestFullscreen, { once: true });
+            document.addEventListener('keydown', requestFullscreen, { once: true });
+            window.addEventListener('load', function () {
+                window.setTimeout(requestFullscreen, 100);
+            });
+        })();
+    </script>
 
     <script type='module' src="./js/index.js"></script>
     <script defer src="https://stats.wamwoowam.co.uk/script.js" data-website-id="64a797d9-e86f-4f0d-a6de-705e6ea54e1f"></script>
