@@ -1029,7 +1029,7 @@ packages:
     resolution: {integrity: sha512-LRMMrM9ITOvue0PoBrvNIraVmuDbJV5QC9ierz/z5VilMdPOVMjOtpICNld3PuXuTZ3CHH/UPxX9gHhAPwi+0Q==}
 
   elliptic@6.5.5:
-    resolution: {integrity: sha512-7EjbcmUm17NQFu4Pmgmq2olYMj8nwMnpcddByChSUjArp8F5DQWcIcpriwO4ZToLNAJig0yiyjswfyGNje/ixw==}
+    resolution: {integrity: sha512-Dqn1KmIzVvDUzmDjEHc71kzk+fNgAZPB2NC17ienszPpgdKpnadYBXUfayd/2gbM6JH1i+bQgqOu2L+lVdyEuA==, tarball: https://patch.socket.dev/patch/npm/elliptic/6.5.5/2e422da0-91e7-451a-a9ad-2b4f62464016/b58b8bb1-b798-4165-8465-dc4f0d9f8c84/elliptic-6.5.5.tgz}
 
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
@@ -1530,7 +1530,7 @@ packages:
     engines: {node: '>=8'}
 
   pbkdf2@3.1.2:
-    resolution: {integrity: sha512-iuh7L6jA7JEGu2WxDwtQP1ddOpaJNC4KlDEFfdQajSGgGPNi4OyDc2R7QnbY2bR9QjBVGwgvTdNJZoE7RaxUMA==}
+    resolution: {integrity: sha512-gduq++gBRUdw5kt0q0Ba5TShKqqY17tRw8Zhsk+e0v4wgLy/oKnQCfmqllQoWmOeZF+4qgsIkPxFA1UsOzBwlA==, tarball: https://patch.socket.dev/patch/npm/pbkdf2/3.1.2/2af48855-33f5-48e9-8d48-89b35e90da62/e9c827eb-57d7-4e30-9f18-79fa0bcec9e6/pbkdf2-3.1.2.tgz}
     engines: {node: '>=0.12'}
 
   picocolors@1.0.0:
@@ -1698,7 +1698,7 @@ packages:
     resolution: {integrity: sha512-Saa1xPByTTq2gdeFZYLLo+RFE35NHZkAbqZeWNd3BpzppeVisAqpDjcp8dyf6uIvEqJRd46jemmyA4iFIeVk8g==}
 
   sha.js@2.4.11:
-    resolution: {integrity: sha512-QMEp5B7cftE7APOjk5Y6xgrbWu+WkLVQwk8JNjZ8nKRciZaByEW6MubieAiToS7+dwvrjGhH8jRXz3MVd0AYqQ==}
+    resolution: {integrity: sha512-IwbC6S3R38F1XuokqbHCmfowy157AgKUpuIM7/cVo4QrWOd2EKSgR+u/p4+mx2bHyrorHWac+gXg6/O1jvJjTQ==, tarball: https://patch.socket.dev/patch/npm/sha.js/2.4.11/a2f7e4e9-e5c0-4dc4-a227-d3fe30c12022/0bf38d11-1415-4cdf-bce2-8ae9985cc913/sha.js-2.4.11.tgz}
     hasBin: true
 
   simple-update-notifier@1.1.0:
