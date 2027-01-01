@@ -2,3 +2,4 @@ packages:
   - 'asar'
   - 'build-tools'
   - 'installer'
+trustLockfile: true
